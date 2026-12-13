@@ -239,7 +239,7 @@ strong { font-weight: 600; }
   .hero__query { font-size: clamp(44px, 11vw, 96px); }
   .wal-head h1 { font-size: clamp(56px, 14vw, 112px); }
   .record > div { grid-template-columns: 90px minmax(0, 1fr); }
-  .record dd { font-size: clamp(20px, 5vw, 30px); }
+  .record dd { font-size: clamp(20px, 5vw, 30px); overflow-wrap: anywhere; }
 }
 
 @media (max-width: 760px) {

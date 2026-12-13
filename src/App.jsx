@@ -112,12 +112,13 @@ function HamiltonName() {
   return <span className="hamilton">HAMILTON<span>_DB</span></span>;
 }
 
-function Record() {
+function Record({ site }) {
   const fields = [
     ["name", "Shubham Kumar"],
     ["was", "Principal Engineer, LimeChat (YC W21)"],
     ["now", <>building <a href="https://hamilton.funlabs.systems">hamilton_db</a></>],
     ["city", "Bengaluru"],
+    ["email", <a href={`mailto:${site.email}`}>{site.email}</a>],
     ["status", <span className="live">open to roles</span>],
   ];
   return (
@@ -189,10 +190,10 @@ function Posts({ onNavigate }) {
   );
 }
 
-function Home({ onNavigate }) {
+function Home({ onNavigate, site }) {
   return (
     <>
-      <Record />
+      <Record site={site} />
       <Projects />
       <LimeChat />
       <Posts onNavigate={onNavigate} />
@@ -327,7 +328,7 @@ export default function App() {
   const onArticleMetadata = useCallback((metadata) => setArticleTitle(metadata.title), []);
 
   let content;
-  if (view.kind === "home") content = <Home onNavigate={navigate} />;
+  if (view.kind === "home") content = <Home onNavigate={navigate} site={site} />;
   else if (view.kind === "writing") content = <WritingIndex onNavigate={navigate} />;
   else if (view.kind === "post") content = <Article slug={view.slug} onNavigate={navigate} onMetadata={onArticleMetadata} site={site} />;
   else if (view.kind === "about") content = <Story onNavigate={navigate} />;
