@@ -1,22 +1,23 @@
 # Shubham Kumar — portfolio
 
-A React portfolio designed for GitHub Pages and built with Vite. The homepage is
-laid out like a man page, in light and dark themes, and long-form writing stays
+A React portfolio designed for GitHub Pages and built with Vite. The site reads
+like a database, in light and dark themes: the homepage is a set of query
+results and the story is a write-ahead log, and long-form writing stays
 in Markdown so publishing remains independent from the application shell.
 
 ## Edit the portfolio
 
-The shell and homepage live in `src/App.jsx`; the writing index and articles
-live in `src/content/ContentViews.jsx`. The homepage's options and experience,
-including the LimeChat highlights, live in `src/content/manual.js`. All styles
-and theme colors are in `src/styles.css`.
+The shell, homepage and story live in `src/App.jsx`; the writing index and
+articles live in `src/content/ContentViews.jsx`. The LimeChat highlights live in
+`src/content/manual.js`, and the story's log records in `src/content/story.js`.
+All styles and theme colors are in `src/styles.css`.
 
 Contact links come from `content/site.json`. Add `"x"` and `"resume"` URLs there
-to show them in the header and the SEE ALSO section.
+to show them in the header and footer.
 
-The homepage's PROJECTS section reads the list items in
-`content/pages/projects.md` (``- [name](url) — Description. `language` ``). The
-story page renders `content/pages/about.md`.
+The homepage's projects table reads the list items in
+`content/pages/projects.md` (``- [name](url) — Description. `language` ``).
+`content/pages/about.md` keeps the long-form story but is no longer rendered.
 
 ## Add a writing
 

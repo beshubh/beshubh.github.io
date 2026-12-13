@@ -11,7 +11,7 @@ assert.equal(experience[0].company, "LimeChat");
 assert.ok(experience[0].highlights.length > 0, "LimeChat lists its highlights.");
 for (const job of experience) {
   for (const highlight of job.highlights ?? []) {
-    assert.match(highlight.result, /\d/, `${job.company}: every highlight leads with a number.`);
+    assert.ok(highlight.result.length > 0 && highlight.result.length <= 16, `${job.company}: every highlight leads with a short impact.`);
     assert.ok(highlight.text.length > 0, `${job.company}: every highlight explains its number.`);
   }
 }

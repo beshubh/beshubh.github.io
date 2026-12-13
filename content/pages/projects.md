@@ -5,6 +5,7 @@ description: Systems projects built to understand the machinery underneath produ
 
 # Projects
 
-- [hamilton_db](https://github.com/beshubh/hamilton_db) — A transactional relational database, written from scratch. `rust`
-- [mini-lsm](https://github.com/beshubh/airadb) — An LSM-tree key-value store. `rust`
-- [search-engine](https://github.com/beshubh/harvest) — A search engine from scratch, with a write-up of how it works. `rust`
+- [hamilton_db](https://hamilton.funlabs.systems) — A relational database. Postgres wire protocol, MVCC, B+ tree indexes, a write-ahead log with crash recovery. `rust`
+- [CMU 15-445](https://15445.courses.cs.cmu.edu) — CMU’s database course. Buffer pool, B+ tree, executors, MVCC. 100/100 on every project. `c++`
+- [kafka-broker](https://github.com/beshubh/kafka-rust) — A Kafka broker. `rust`
+- [lox](https://github.com/beshubh/rslox) — A Lox interpreter. `rust`

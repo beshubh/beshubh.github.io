@@ -1,16 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   Article,
-  ManSection,
-  MarkdownPage,
   NotFound,
   RouteLink,
   WritingIndex,
-  formatDate,
   useProjects,
   useWritingIndex,
 } from "./content/ContentViews.jsx";
-import { experience, options } from "./content/manual.js";
+import { experience } from "./content/manual.js";
+import { story } from "./content/story.js";
 import { hrefForView, viewFromSearch } from "./lib/routes.js";
 
 const defaultSite = {
@@ -20,7 +18,7 @@ const defaultSite = {
   linkedin: "https://www.linkedin.com/in/shubham--sk/",
 };
 
-const pageNames = { home: "Section 1", writing: "Writing", post: "Writing", about: "Story", "not-found": "Not found" };
+const pageNames = { home: "Home", writing: "Writing", post: "Writing", about: "Story", "not-found": "Not found" };
 
 function SunIcon() {
   return (
@@ -39,13 +37,24 @@ function MoonIcon() {
   );
 }
 
+// The Block s mark: an s built from five blocks. The orange one is the newest write.
+export function Mark({ className = "mark" }) {
+  return (
+    <svg className={className} viewBox="0 0 50 64" aria-hidden="true">
+      <path d="M12 0h38v12H12zM0 15h18v8H0zM8 26h34v12H8zM0 52h38v12H0z" />
+      <rect className="mark__new" x="32" y="41" width="18" height="8" />
+    </svg>
+  );
+}
+
 function SiteHeader({ view, onNavigate, site, theme, toggleTheme }) {
   const active = view.kind === "post" ? "writing" : view.kind;
   return (
     <header className="site-header">
-      <RouteLink className="site-header__home" view={{ kind: "home" }} onNavigate={onNavigate} aria-label="Shubham Kumar — home">
-        <span className="accent" aria-hidden="true">$</span> man shubham
+      <RouteLink className="brand" view={{ kind: "home" }} onNavigate={onNavigate} aria-label="Shubham Kumar — home">
+        <Mark /> shubham
       </RouteLink>
+      <span className="conn" aria-hidden="true"><i /> connected · shubham@bengaluru</span>
       <nav className="site-nav" aria-label="Primary navigation">
         <RouteLink view={{ kind: "writing" }} onNavigate={onNavigate} aria-current={active === "writing" ? "page" : undefined}>writing</RouteLink>
         <RouteLink view={{ kind: "about" }} onNavigate={onNavigate} aria-current={active === "about" ? "page" : undefined}>story</RouteLink>
@@ -66,29 +75,63 @@ function SiteHeader({ view, onNavigate, site, theme, toggleTheme }) {
   );
 }
 
-function Experience() {
+// A query shown above each result, with SQL keywords picked out.
+const keywords = new Set(["select", "from", "where", "order", "by", "desc"]);
+function Query({ text }) {
   return (
-    <ol className="jobs">
-      {experience.map((job) => (
-        <li key={job.company}>
-          <div className="row">
-            <span><strong>{job.company}</strong>{job.note ? ` ${job.note}` : ""} — {job.role}</span>
-            <span className="meta">{job.dates}</span>
-          </div>
-          {job.highlights ? (
-            <ul className="jobs__highlights">
-              {job.highlights.map((highlight) => (
-                <li key={highlight.result}>
-                  <span className="jobs__result">{highlight.result}</span>
-                  <span>{highlight.text}</span>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          {job.path ? <p className="jobs__path meta">{job.path}</p> : null}
-        </li>
-      ))}
-    </ol>
+    <p className="query">
+      {text.split(/(\s+)/).map((word, index) =>
+        keywords.has(word) ? <span key={index} className="query__kw">{word}</span> : word,
+      )}
+    </p>
+  );
+}
+
+function Result({ query, head, rows, columns, id }) {
+  return (
+    <section className="result" id={id} aria-label={head.join(", ")}>
+      <Query text={query} />
+      <div className="result__scroll">
+        <table className="result__table">
+          <thead><tr>{head.map((label) => <th key={label} scope="col">{label}</th>)}</tr></thead>
+          <tbody>
+            {rows.map((row, rowIndex) => (
+              <tr key={rowIndex} className={row.className}>
+                {row.cells.map((cell, index) => <td key={index} className={columns[index]}>{cell}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="result__count">({rows.length} {rows.length === 1 ? "row" : "rows"})</p>
+    </section>
+  );
+}
+
+function HamiltonName() {
+  return <span className="hamilton">HAMILTON<span>_DB</span></span>;
+}
+
+function Record() {
+  const fields = [
+    ["name", "Shubham Kumar"],
+    ["was", "Principal Engineer, LimeChat (YC W21)"],
+    ["now", <>building <a href="https://hamilton.funlabs.systems">hamilton_db</a></>],
+    ["city", "Bengaluru"],
+    ["status", <span className="live">open to roles</span>],
+  ];
+  return (
+    <section className="hero">
+      <h1 className="hero__query">
+        <span className="hero__kw">select</span> * <span className="hero__kw">from</span> shubham;<span className="cursor" aria-hidden="true" />
+      </h1>
+      <p className="record__head" aria-hidden="true">-[ RECORD 1 ]</p>
+      <dl className="record">
+        {fields.map(([key, value]) => (
+          <div key={key}><dt>{key}</dt><dd>{value}</dd></div>
+        ))}
+      </dl>
+    </section>
   );
 }
 
@@ -96,111 +139,132 @@ function Projects() {
   const { status, projects } = useProjects();
   if (status !== "ready" || !projects.length) return null;
   return (
-    <ManSection label="Projects">
-      <ul className="projects">
-        {projects.map((project) => (
-          <li key={project.href}>
-            <a className="mono-link" href={project.href}>{project.name}</a>
-            <p className="indent">
-              {project.description}{project.language ? <> <span className="meta">{project.language}</span></> : null}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </ManSection>
+    <Result
+      id="work"
+      query="select name, what, stack from projects order by started desc;"
+      head={["name", "what", "stack"]}
+      columns={["cell-name", "", "cell-tag"]}
+      rows={projects.map((project) => {
+        const hamilton = project.name === "hamilton_db";
+        return {
+          className: hamilton ? "row-hamilton" : undefined,
+          cells: [
+            <a href={project.href}>{hamilton ? <HamiltonName /> : project.name}</a>,
+            project.description,
+            project.language,
+          ],
+        };
+      })}
+    />
   );
 }
 
-const featuredWriting = ["improving-resilience-at-limechat", "story-of-how-we-built-voice-agents-at-limechat"];
-
-function FeaturedWriting({ onNavigate }) {
-  const state = useWritingIndex();
-  if (state.status !== "ready") return null;
-  const posts = featuredWriting.map((slug) => state.value.find((post) => post.slug === slug)).filter(Boolean);
-  if (!posts.length) return null;
+function LimeChat() {
+  const limechat = experience[0];
   return (
-    <ManSection label="Writing">
-      <ul className="featured-writing">
-        {posts.map((post) => (
-          <li key={post.slug} className="row">
-            <RouteLink view={{ kind: "post", slug: post.slug }} onNavigate={onNavigate}>{post.title}</RouteLink>
-            <time className="meta" dateTime={post.date}>{formatDate(post.date)}</time>
-          </li>
-        ))}
-      </ul>
-      <p className="all-writing">
-        <RouteLink className="meta-link" view={{ kind: "writing" }} onNavigate={onNavigate}>all writing →</RouteLink>
-      </p>
-    </ManSection>
+    <Result
+      query="select impact, what from limechat where years = '2021–2026';"
+      head={["impact", "what"]}
+      columns={["cell-impact", ""]}
+      rows={limechat.highlights.map((highlight) => ({ cells: [highlight.result, highlight.text] }))}
+    />
   );
 }
 
-function Home({ onNavigate, site }) {
-  const seeAlso = [
-    ["github(1)", site.github],
-    ["x(1)", site.x],
-    ["linkedin(1)", site.linkedin],
-    ["resume(5)", site.resume],
-  ].filter(([, href]) => href);
+function Posts({ onNavigate }) {
+  const state = useWritingIndex();
+  if (state.status !== "ready" || !state.value.length) return null;
+  return (
+    <Result
+      query="select date, title from posts order by date desc;"
+      head={["date", "title"]}
+      columns={["cell-tag", ""]}
+      rows={state.value.map((post) => ({
+        cells: [
+          <time dateTime={post.date}>{post.date ? post.date.slice(0, 7) : "NULL"}</time>,
+          <RouteLink view={{ kind: "post", slug: post.slug }} onNavigate={onNavigate}>{post.title}</RouteLink>,
+        ],
+      }))}
+    />
+  );
+}
 
+function Home({ onNavigate }) {
   return (
     <>
-      <section className="man-section man-section--name">
-        <p className="man-label">Name</p>
-        <h1 className="man-body hero"><strong>shubham</strong> — backend and database engineer</h1>
-      </section>
-      <ManSection label="Options">
-        <p className="options">{options.map((option) => <span key={option}>--{option}</span>)}</p>
-      </ManSection>
-      <ManSection label="Description">
-        <p className="description">
-          Backend engineer. Five years at LimeChat, SDE to principal. The systems and products I worked on there account
-          for more than 60% of the company’s ARR.
-        </p>
-        <p className="description">
-          Since leaving in August 2026 I have been going deep on systems engineering and databases. I finished the
-          mini-lsm course and CMU 15-445, all labs at 100/100. Now I’m building{" "}
-          <a className="accent-link" href="https://github.com/beshubh/hamilton_db">hamilton_db</a>, a relational OLTP
-          database in Rust.
-        </p>
-        <p className="description description--aside">Lives in Bengaluru. Open to new roles.</p>
-      </ManSection>
-      <ManSection label="Experience"><Experience /></ManSection>
+      <Record />
       <Projects />
-      <FeaturedWriting onNavigate={onNavigate} />
-      <ManSection label="Exit status">
-        <p className="exit-status">
-          <code>0</code>
-          <span>Available. Write to <a className="accent-link" href={`mailto:${site.email}`}>{site.email}</a></span>
-        </p>
-      </ManSection>
-      <ManSection label="See also">
-        <p className="see-also">
-          {seeAlso.map(([label, href]) => <a key={label} className="mono-link" href={href} rel="me">{label}</a>)}
-        </p>
-      </ManSection>
-      <ManSection label="Bugs">
-        <p>Will explain write-ahead logging for longer than you asked.</p>
-      </ManSection>
+      <LimeChat />
+      <Posts onNavigate={onNavigate} />
     </>
   );
 }
 
+// Story text: **bold** and [label](href). A relative ?post= or ?page= link stays in the app.
+function Inline({ text, onNavigate }) {
+  const parts = [];
+  const pattern = /\*\*([^*]+)\*\*|\[([^\]]+)]\(([^)]+)\)/g;
+  let last = 0;
+  for (const match of text.matchAll(pattern)) {
+    if (match.index > last) parts.push(text.slice(last, match.index));
+    if (match[1]) parts.push(<strong key={match.index}>{match[1]}</strong>);
+    else if (match[3].startsWith("./?")) {
+      parts.push(
+        <RouteLink key={match.index} view={viewFromSearch(match[3].slice(1))} onNavigate={onNavigate}>{match[2]}</RouteLink>,
+      );
+    } else parts.push(<a key={match.index} href={match[3]}>{match[2]}</a>);
+    last = match.index + match[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return parts;
+}
+
 function Story({ onNavigate }) {
+  const head = story.find((entry) => entry.lsn);
   return (
-    <ManSection label="Story" heading="h1">
-      <MarkdownPage page="about" onNavigate={onNavigate} />
-    </ManSection>
+    <>
+      <section className="wal-head">
+        <h1>story.wal</h1>
+        <p>$ waldump --reverse story.wal · newest record first</p>
+      </section>
+      <ol className="wal">
+        {story.map((entry) =>
+          entry.checkpoint ? (
+            <li key={`ckpt-${entry.checkpoint}`} className="wal__checkpoint"><span>checkpoint · {entry.checkpoint}</span></li>
+          ) : (
+            <li key={entry.lsn} className={`wal__record${entry === head ? " wal__record--head" : ""}`}>
+              <span className="wal__lsn">{entry.lsn}</span>
+              <span className={`wal__op wal__op--${entry.op.toLowerCase()}`}>
+                {entry.op}
+                <time>{entry.at}</time>
+              </span>
+              <div className="wal__body">
+                <h2>{entry.title}</h2>
+                {entry.body.map((line) => <p key={line}><Inline text={line} onNavigate={onNavigate} /></p>)}
+              </div>
+            </li>
+          ),
+        )}
+      </ol>
+    </>
   );
 }
 
-function SiteFooter() {
-  const revised = new Intl.DateTimeFormat("en", { month: "long", year: "numeric" }).format(new Date());
+function SiteFooter({ site }) {
+  const links = [
+    ["funlabs.systems", "https://funlabs.systems"],
+    ["hamilton.funlabs.systems", "https://hamilton.funlabs.systems"],
+    ["github", site.github],
+    ["x", site.x],
+    ["linkedin", site.linkedin],
+    ["resume", site.resume],
+  ].filter(([, href]) => href);
   return (
     <footer className="site-footer">
-      <span>Bengaluru</span>
-      <span className="site-footer__date">{revised}</span>
-      <span>open to roles</span>
+      <span className="site-footer__quit" aria-hidden="true">\q</span>
+      <nav aria-label="Elsewhere">
+        {links.map(([label, href]) => <a key={label} href={href} rel="me">{label}</a>)}
+      </nav>
     </footer>
   );
 }
@@ -263,7 +327,7 @@ export default function App() {
   const onArticleMetadata = useCallback((metadata) => setArticleTitle(metadata.title), []);
 
   let content;
-  if (view.kind === "home") content = <Home onNavigate={navigate} site={site} />;
+  if (view.kind === "home") content = <Home onNavigate={navigate} />;
   else if (view.kind === "writing") content = <WritingIndex onNavigate={navigate} />;
   else if (view.kind === "post") content = <Article slug={view.slug} onNavigate={navigate} onMetadata={onArticleMetadata} site={site} />;
   else if (view.kind === "about") content = <Story onNavigate={navigate} />;
@@ -273,14 +337,10 @@ export default function App() {
     <div className="site">
       <a className="skip-link" href="#main-content">Skip to content</a>
       <SiteHeader view={view} onNavigate={navigate} site={site} theme={theme} toggleTheme={toggleTheme} />
-      <div className="manual-head">
-        <span>Engineer’s manual</span>
-        <span className="manual-head__page">{pageNames[view.kind]}</span>
-      </div>
       <main id="main-content" key={view.kind === "post" ? view.slug : view.kind}>
         {content}
       </main>
-      <SiteFooter />
+      <SiteFooter site={site} />
     </div>
   );
 }
