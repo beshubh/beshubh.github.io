@@ -3,7 +3,7 @@ import { createWorker } from "../worker/index.js";
 
 const env = {
   ALLOWED_GITHUB_LOGIN: "beshubh",
-  FRONTEND_ORIGIN: "https://beshubh.github.io",
+  FRONTEND_ORIGIN: "https://shubham.funlabs.systems",
   GITHUB_CLIENT_ID: "client-id",
   GITHUB_CLIENT_SECRET: "client-secret",
   REPO_NAME: "beshubh.github.io",
@@ -120,7 +120,7 @@ const publishResponse = await authenticatedWorker.fetch(
 
 assert.equal(publishResponse.status, 201);
 assert.deepEqual(await publishResponse.json(), {
-  articleUrl: "https://beshubh.github.io/?post=shipping-queues-safely",
+  articleUrl: "https://shubham.funlabs.systems/?post=shipping-queues-safely",
   commitUrl: "https://github.com/beshubh/beshubh.github.io/commit/abc123",
   fileUrl: "https://github.com/beshubh/beshubh.github.io/blob/main/content/writings/shipping-queues-safely.md",
 });

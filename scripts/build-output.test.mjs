@@ -35,5 +35,5 @@ assert.doesNotMatch(builtHtml, /src\/main\.jsx/);
 await assert.rejects(
   () => access(path.join(root, "dist", "admin", "index.html")),
   { code: "ENOENT" },
-  "The public Pages artifact must not contain the Worker-only admin app",
+  "The public site artifact must not contain the Worker-only admin app",
 );

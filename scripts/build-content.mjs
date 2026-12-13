@@ -46,6 +46,5 @@ for (const filename of await readdir(writings)) {
 
 posts.sort((a, b) => String(b.date).localeCompare(String(a.date)));
 await writeFile(path.join(dist, "content", "writings", "index.json"), `${JSON.stringify(posts, null, 2)}\n`);
-await writeFile(path.join(dist, ".nojekyll"), "");
 
 console.log(`Built ${posts.length} published writing${posts.length === 1 ? "" : "s"} into dist/`);

@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "shubham-portfolio",
+  "compatibility_date": "2026-12-01",
+  // Static assets only: the built site in dist/, served at shubham.funlabs.systems.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "shubham.funlabs.systems", "custom_domain": true }
+  ]
+}

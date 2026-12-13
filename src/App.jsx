@@ -13,7 +13,7 @@ import { hrefForView, viewFromSearch } from "./lib/routes.js";
 
 const defaultSite = {
   name: "Shubham Kumar",
-  email: "bshubh@proton.me",
+  email: "shubh@funlabs.systems",
   github: "https://github.com/beshubh",
   linkedin: "https://www.linkedin.com/in/shubham--sk/",
 };

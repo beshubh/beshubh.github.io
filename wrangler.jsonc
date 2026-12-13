@@ -9,7 +9,7 @@
   },
   "vars": {
     "ALLOWED_GITHUB_LOGIN": "beshubh",
-    "FRONTEND_ORIGIN": "https://beshubh.github.io",
+    "FRONTEND_ORIGIN": "https://shubham.funlabs.systems",
     "GITHUB_CLIENT_ID": "Ov23lis6XB4wGYYBwxuu",
     "REPO_NAME": "beshubh.github.io",
     "REPO_OWNER": "beshubh"

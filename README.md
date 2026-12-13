@@ -1,6 +1,7 @@
 # Shubham Kumar — portfolio
 
-A React portfolio designed for GitHub Pages and built with Vite. The site reads
+A React portfolio built with Vite and served by Cloudflare at
+https://shubham.funlabs.systems. The site reads
 like a database, in light and dark themes: the homepage is a set of query
 results and the story is a write-ahead log, and long-form writing stays
 in Markdown so publishing remains independent from the application shell.
@@ -41,9 +42,8 @@ Commit and push the Markdown change to `main`, then publish the generated site w
 npm run deploy
 ```
 
-The deploy command is retained as a manual fallback. The normal path is the
-GitHub Actions workflow described below. Generated files do not need to be
-committed to `main`.
+Deploys run from your machine with Wrangler (see Deploy below). Generated files
+do not need to be committed to `main`.
 
 ## Publish from the browser
 
@@ -81,9 +81,8 @@ The OAuth application's callback URL is:
 https://shubh-portfolio-admin.shubhamkumar7051.workers.dev/auth/callback
 ```
 
-Publishing pushes a Markdown file to `main`. The GitHub Actions Pages workflow
-then tests, builds, and deploys the updated portfolio automatically. In the
-repository's **Settings → Pages**, set **Source** to **GitHub Actions** once.
+Publishing pushes a Markdown file to `main`. Pull it and run `npm run deploy`
+to put it live.
 
 ## Run locally
 
@@ -113,8 +112,15 @@ npm run test:build
 
 The build-output check confirms that the published Markdown and site configuration are copied into `dist/` without content changes.
 
-## GitHub Pages
+## Deploy
 
-Pages is deployed by `.github/workflows/deploy-pages.yml` after each push to
-`main`. The site supports both user sites and repository subpaths because all
-asset and content URLs are relative.
+The site is the static-assets-only `shubham-portfolio` Cloudflare Worker,
+configured in `wrangler.site.jsonc` and bound to the `shubham.funlabs.systems`
+custom domain. Deploy it from your machine, logged in with `wrangler login`:
+
+```sh
+npm test && npm run deploy
+```
+
+`wrangler.jsonc` is the separate admin Worker; `wrangler.site.jsonc` is the
+public site.

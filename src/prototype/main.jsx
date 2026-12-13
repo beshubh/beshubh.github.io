@@ -166,7 +166,7 @@ function Portfolio() {
 
       <div className="announcement">
         <span>~ PRINCIPAL SOFTWARE ENGINEER / BENGALURU, INDIA</span>
-        <a href="mailto:bshubh@proton.me">AVAILABLE FOR THE RIGHT PROBLEM &gt;&gt;</a>
+        <a href="mailto:shubh@funlabs.systems">AVAILABLE FOR THE RIGHT PROBLEM &gt;&gt;</a>
       </div>
 
       <header className="site-header">
@@ -194,7 +194,7 @@ function Portfolio() {
           </p>
           <div className="hero-links">
             <a href="#work">READ THE FIELD NOTES ↓</a>
-            <a href="mailto:bshubh@proton.me">SEND A MESSAGE ↗</a>
+            <a href="mailto:shubh@funlabs.systems">SEND A MESSAGE ↗</a>
           </div>
         </div>
 
@@ -301,7 +301,7 @@ function Portfolio() {
         <div>
           <span>~/CONTACT</span>
           <h2>Have a difficult system?</h2>
-          <a href="mailto:bshubh@proton.me">bshubh@proton.me ↗</a>
+          <a href="mailto:shubh@funlabs.systems">shubh@funlabs.systems ↗</a>
         </div>
         <p>SHUBHAM KUMAR<br />BENGALURU / INDIA<br />© 2026</p>
         <nav>

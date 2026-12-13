@@ -29,7 +29,7 @@ function LoginScreen({ message }) {
         <h1>Portfolio publisher</h1>
         <p>{message}</p>
         <a className="primary-action" href="/auth/login">Sign in with GitHub</a>
-        <a className="text-link" href="https://beshubh.github.io">← Return to portfolio</a>
+        <a className="text-link" href="https://shubham.funlabs.systems">← Return to portfolio</a>
       </section>
     </main>
   );
@@ -128,7 +128,7 @@ export function AdminApp() {
               <p className="eyebrow">NEW WRITING</p>
               <h1>Write and publish</h1>
             </div>
-            <a href="https://beshubh.github.io/?page=writing">View writing ↗</a>
+            <a href="https://shubham.funlabs.systems/?page=writing">View writing ↗</a>
           </header>
 
           <div className="field-grid">
@@ -173,7 +173,7 @@ export function AdminApp() {
               {publishState.status === "error" ? publishState.message : null}
               {publishState.status === "published" ? (
                 <span>
-                  Committed. GitHub Pages is deploying it now. {" "}
+                  Committed. Run npm run deploy to put it live. {" "}
                   <a href={publishState.articleUrl}>Open when live ↗</a>{" "}
                   <a href={publishState.commitUrl}>View commit ↗</a>
                 </span>

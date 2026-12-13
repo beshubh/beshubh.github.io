@@ -31,5 +31,5 @@ assert.deepEqual(
 );
 
 const adminApp = await readFile(path.join(root, "src", "admin", "AdminApp.jsx"), "utf8");
-assert.match(adminApp, /Committed\. GitHub Pages is deploying it now\./);
+assert.match(adminApp, /Committed\. Run npm run deploy to put it live\./);
 assert.doesNotMatch(adminApp, />Published\./);
