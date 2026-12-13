@@ -1,7 +1,8 @@
 export const options = ["rust", "python", "go", "typescript", "postgres", "kafka", "redis", "rabbitmq"];
 
-// Each highlight leads with the number it moved. Keep every figure traceable to
-// content/pages/about.md or a published post; do not round up.
+// Each highlight leads with what it moved, shown as the "impact" column on the
+// homepage. Keep every figure traceable to content/pages/about.md or a published
+// post; do not round up.
 export const experience = [
   {
     company: "LimeChat",
@@ -10,11 +11,11 @@ export const experience = [
     dates: "2021 — 2026",
     highlights: [
       {
-        result: "100M+ msgs/day",
+        result: "100M+/day",
         text: "Designed the Unified Messages System that every LimeChat product sends through. It handles 100M+ messages and 1B requests a day.",
       },
       {
-        result: "$600K revenue",
+        result: "$600K+",
         text: "Started the voice AI product, which brought in $600K+ and about 10 enterprise deals. We were the first company in India to put AI agents on WhatsApp calls.",
       },
       {
@@ -34,8 +35,8 @@ export const experience = [
         text: "Removed a years-old bottleneck in CRM broadcasts, raising campaign size from 60K to 1M messages.",
       },
       {
-        result: "0 queue outages",
-        text: "Led the reliability push: circuit breakers on Kafka, RabbitMQ, Redis and Postgres, plus fallback queues for when a primary backs up. Queue-overload outages stopped.",
+        result: "load shedding",
+        text: "Led the reliability push: load shedding, circuit breakers and fallback queues in front of Kafka, RabbitMQ, Redis and Postgres.",
       },
     ],
     path: "SDE → SDE-II → Architect → Principal",

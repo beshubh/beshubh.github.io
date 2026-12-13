@@ -81,8 +81,8 @@ export function ManSection({ label, heading: Heading = "h2", children }) {
 export function NotFound({ onNavigate }) {
   return (
     <ManSection label="Not found" heading="h1">
-      <p>No manual entry for this page.</p>
-      <p><RouteLink className="meta-link" view={{ kind: "home" }} onNavigate={onNavigate}>back to the manual</RouteLink></p>
+      <p>(0 rows)</p>
+      <p><RouteLink className="meta-link" view={{ kind: "home" }} onNavigate={onNavigate}>back home</RouteLink></p>
     </ManSection>
   );
 }
